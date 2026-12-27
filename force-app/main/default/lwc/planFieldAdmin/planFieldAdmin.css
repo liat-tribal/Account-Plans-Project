@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+.admin {
+    position: relative;
+    min-height: 6rem;
+    color: var(--slds-g-color-neutral-base-10, #181818);
+}
+
+.form-panel {
+    padding: var(--slds-g-spacing-4, 1rem);
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}

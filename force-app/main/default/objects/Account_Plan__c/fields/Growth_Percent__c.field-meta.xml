@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Growth_Percent__c</fullName>
+            <label>Growth %</label>
+            <description>Desired growth over last year&#x27;s sales, used to calculate the target sales.</description>
+            <type>Percent</type>
+            <precision>5</precision>
+            <scale>2</scale>
+            <required>false</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+        </CustomField>

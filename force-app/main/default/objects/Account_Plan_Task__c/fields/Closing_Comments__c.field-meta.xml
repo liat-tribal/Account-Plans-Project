@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Closing_Comments__c</fullName>
+            <label>Closing Comments</label>
+            <description>Comments entered in the closing pop-up when a task is set to Done.</description>
+            <type>LongTextArea</type>
+            <length>5000</length>
+            <visibleLines>3</visibleLines>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+
+        </CustomField>

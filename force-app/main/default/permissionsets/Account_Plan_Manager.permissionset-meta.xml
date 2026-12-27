@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+            <label>Account Plan Manager</label>
+            <description>Managers: promote personal tasks and maintain the national task list</description>
+            
+            <!-- Object Permissions - Full CRUD for LLM-authored custom objects (CustomObjects), least-privilege for derivation-only standard objects (StandardObjectPermissions, e.g. PermSetType='chatRep'). Both fold into this one block via permission_set_template_renderer.build_object_permissions; the CRUD flags are render-only and deliberately absent from the LLD schema. -->
+            
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account_Plan__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account_Plan_Task__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>National_Task__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>National_Task_Approver__mdt</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>RO_Section__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Plan_Field_Definition__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Account_Plan_Task__c.National_Details__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Account_Plan_Task__c.Start_Date__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Field_Definition__c.Options__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Field_Definition__c.Display_Order__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Field_Definition__c.Active__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Field_Definition__c.Comments__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <!-- Field Permissions - Make custom fields visible and editable based on isEditable (required fields are excluded) -->
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>RO_Section__c.Comments__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Apply_to_National__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Details__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Active__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Source_Task__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            
+            <!-- Tab Settings - Make custom tabs visible -->
+            
+            <tabSettings>
+                <tab>National_Task__c</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+
+            <tabSettings>
+                <tab>Plan_Field_Admin</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+
+            <classAccesses>
+                <apexClass>PlanFieldAdminController</apexClass>
+                <enabled>true</enabled>
+            </classAccesses><!-- Run Flow Permission - Required when project has screen flows --><hasActivationRequired>false</hasActivationRequired>
+        </PermissionSet>

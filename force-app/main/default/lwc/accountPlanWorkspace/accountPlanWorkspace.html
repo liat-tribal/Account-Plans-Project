@@ -1,0 +1,599 @@
+<template>
+    <lightning-card title="Accounts Plan" icon-name="standard:account">
+        <div slot="actions">
+            <template lwc:if={isPreview}>
+                <lightning-button label="Exit preview" onclick={handleExitPreview}></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button label="Preview with sample data" onclick={handleShowPreview}></lightning-button>
+            </template>
+        </div>
+        <div class="slds-var-p-horizontal_medium workspace">
+            <template lwc:if={isPreview}>
+                <div class="slds-text-color_weak slds-m-bottom_small" role="status">Preview with sample data. Nothing is saved.</div>
+            </template>
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={hasError}>
+                <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+            <lightning-tabset>
+                <lightning-tab label="Who is Who">
+                    <template lwc:if={hasContacts}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Contact</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Contact details</th>
+                                    <th scope="col">Relationship (1-10)</th>
+                                    <th scope="col">Influence on customers (1-10)</th>
+                                    <th scope="col">Comments</th>
+                                    <th scope="col"><span class="slds-assistive-text">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={contacts} for:item="c">
+                                    <tr key={c.contactId}>
+                                        <td>
+                                            <a href="#" data-id={c.contactId} onclick={handleOpenContact}>{c.name}</a>
+                                        </td>
+                                        <td>{c.title}</td>
+                                        <td class="details-cell">{c.detailsIndicator}</td>
+                                        <td class="rating-cell">
+                                            <template lwc:if={c.hasRating}>
+                                                <span class={c.badgeClass}>{c.rating}</span>
+                                            </template>
+                                        </td>
+                                        <td>
+                                            <template lwc:if={c.hasInfluence}>
+                                                <span class={c.influenceClass}>{c.influence}</span>
+                                            </template>
+                                        </td>
+                                        <td>{c.comments}</td>
+                                        <td>
+                                            <lightning-button-icon variant="bare" icon-name="utility:edit" alternative-text="Edit contact" data-id={c.contactId} onclick={handleEditContact}></lightning-button-icon>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template lwc:else>
+                        <p>No contacts found for this account.</p>
+                    </template>
+                    <template lwc:if={contactForm}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Edit contact" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-modal__title slds-hyphenate">Edit contact · {contactForm.name}</h2>
+                                </header>
+                                <div class="slds-modal__content slds-var-p-around_medium">
+                                    <lightning-input class="contact-input" type="number" label="Relationship (1-10)" min="1" max="10" step="1" value={contactForm.rating} data-field="rating" onchange={handleContactFormChange}></lightning-input>
+                                    <lightning-input class="contact-input" type="number" label="Influence on customers (1-10)" min="1" max="10" step="1" value={contactForm.influence} data-field="influence" onchange={handleContactFormChange}></lightning-input>
+                                    <lightning-textarea label="Comments" value={contactForm.comments} data-field="comments" onchange={handleContactFormChange}></lightning-textarea>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning-button label="Cancel" onclick={handleCancelContact}></lightning-button>
+                                    <lightning-button class="slds-var-m-left_x-small" variant="brand" label="Save" onclick={handleSaveContact}></lightning-button>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                    <template lwc:if={selectedContact}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Contact details" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-modal__title slds-hyphenate">{selectedContact.name}</h2>
+                                    <p>{selectedContact.title}</p>
+                                </header>
+                                <div class="slds-modal__content slds-var-p-around_medium">
+                                    <p class="slds-text-title">Email</p>
+                                    <template lwc:if={selectedContact.email}>
+                                        <p><a href={selectedContact.mailto}>{selectedContact.email}</a></p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p class="slds-text-color_weak">No email</p>
+                                    </template>
+                                    <p class="slds-text-title slds-var-m-top_small">Phone</p>
+                                    <template lwc:if={selectedContact.phone}>
+                                        <p><a href={selectedContact.tel}>{selectedContact.phone}</a></p>
+                                    </template>
+                                    <template lwc:else>
+                                        <p class="slds-text-color_weak">No phone</p>
+                                    </template>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning-button label="Close" onclick={handleCloseContact}></lightning-button>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Analysis">
+                    <h3 class="slds-text-heading_small slds-var-m-bottom_small">{plan.accountName} - {plan.year}</h3>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input type="number" label="Estimated sales for the year" step="0.01" value={plan.estimatedSales} data-field="estimatedSales" onchange={handlePlanChange}></lightning-input>
+                            <lightning-input type="number" label="Distributor potential" step="0.01" value={plan.distributorPotential} data-field="distributorPotential" onchange={handlePlanChange}></lightning-input>
+                            <lightning-input type="number" label="Share of wallet (%)" step="0.01" value={plan.shareOfWallet} data-field="shareOfWallet" onchange={handlePlanChange}></lightning-input>
+                            <lightning-input type="number" label="Growth (%)" step="0.01" value={plan.growthPercent} data-field="growthPercent" onchange={handlePlanChange}></lightning-input>
+                            <lightning-input type="number" label="Target sales" value={plan.targetSales} readonly></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <h4 class="slds-text-title_caps slds-var-m-bottom_x-small">Last year</h4>
+                            <template lwc:if={hasLastYear}>
+                                <lightning-input type="number" label="Year" value={lastYear.year} readonly></lightning-input>
+                                <lightning-input type="number" label="Estimated sales" value={lastYear.estimatedSales} readonly></lightning-input>
+                                <lightning-input type="number" label="Last year sales" value={lastYear.lastYearSales} readonly></lightning-input>
+                                <lightning-input type="number" label="Share of wallet (%)" value={lastYear.shareOfWallet} readonly></lightning-input>
+                                <lightning-input type="number" label="Distributor potential" value={lastYear.distributorPotential} readonly></lightning-input>
+                            </template>
+                            <template lwc:else>
+                                <p>No plan found for the previous year.</p>
+                            </template>
+                        </div>
+                    </div>
+
+                    <h4 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">Competitor shares</h4>
+                    <template lwc:if={hasOffers}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Competitor</th>
+                                    <th scope="col">Share of wallet (%)</th>
+                                    <th scope="col">Planned share gain (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={offers} for:item="o">
+                                    <tr key={o.offerId}>
+                                        <td>{o.competitorName}</td>
+                                        <td>
+                                            <lightning-input type="number" label="Share of wallet" variant="label-hidden" step="0.01" value={o.shareOfWallet} data-id={o.offerId} data-field="shareOfWallet" onchange={handleOfferChange}></lightning-input>
+                                        </td>
+                                        <td>
+                                            <lightning-input type="number" label="Planned share gain" variant="label-hidden" step="0.01" value={o.plannedShareGain} data-id={o.offerId} data-field="plannedShareGain" onchange={handleOfferChange}></lightning-input>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template lwc:else>
+                        <p>No competitor shares for this year.</p>
+                    </template>
+                    <div class="slds-var-m-top_small">
+                        <lightning-button variant="brand" label="Save analysis" onclick={handleSaveAnalysis}></lightning-button>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="Sales Trends">
+                    <template lwc:if={hasTrendError}>
+                        <div class="slds-text-color_error" role="alert">{trendError}</div>
+                    </template>
+                    <template lwc:elseif={hasTrendData}>
+                        <lightning-radio-group label="View" options={trendViewOptions} value={trendView} type="button" onchange={handleTrendViewChange}></lightning-radio-group>
+                        <div class="legend slds-var-m-vertical_small">
+                            <template for:each={legend} for:item="l">
+                                <span key={l.year} class="legend-item">
+                                    <span class="legend-swatch" style={l.swatchStyle}></span>{l.year}
+                                </span>
+                            </template>
+                        </div>
+                        <div class="chart" role="img" aria-label="Invoiced value by period and year">
+                            <template for:each={chartPeriods} for:item="p">
+                                <div key={p.key} class="chart-period">
+                                    <div class="chart-bars">
+                                        <template for:each={p.bars} for:item="b">
+                                            <div key={b.key} class="chart-bar" style={b.style} title={b.title}></div>
+                                        </template>
+                                    </div>
+                                    <div class="chart-label">{p.label}</div>
+                                </div>
+                            </template>
+                        </div>
+                        <h4 class="slds-text-title_caps slds-var-m-top_medium slds-var-m-bottom_x-small">Top products</h4>
+                        <template lwc:if={hasProducts}>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">Product</th>
+                                        <template for:each={legend} for:item="l">
+                                            <th key={l.year} scope="col">{l.year}</th>
+                                        </template>
+                                        <th scope="col">Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={productRows} for:item="r">
+                                        <tr key={r.name}>
+                                            <td>{r.name}</td>
+                                            <template for:each={r.cells} for:item="c">
+                                                <td key={c.year}>{c.text}</td>
+                                            </template>
+                                            <td><span class={r.trendClass}>{r.trendLabel}</span></td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        <template lwc:else>
+                            <p>No product sales found.</p>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p>No invoices found for this account in the last three years.</p>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Risks &amp; Opportunities">
+                    <template lwc:if={hasRoSections}>
+                        <template lwc:if={hasSwot}>
+                            <div class="swot-grid">
+                                <template for:each={swotQuadrants} for:item="s">
+                                    <section key={s.sectionId} class="slds-box swot-quadrant" aria-label={s.name}>
+                                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <h4 class="slds-text-heading_small">{s.name}</h4>
+                                            <lightning-button label="+ New item" title={s.addLabel} data-id={s.sectionId} onclick={handleNewROItem}></lightning-button>
+                                        </div>
+                                        <template lwc:if={s.hasItems}>
+                                            <ul class="slds-var-m-top_x-small">
+                                                <template for:each={s.items} for:item="i">
+                                                    <li key={i.itemId} class="ro-item">
+                                                        <div class="slds-grid slds-grid_align-spread">
+                                                            <strong>{i.title}</strong>
+                                                            <span class="slds-no-flex">
+                                                                <lightning-button-icon variant="bare" icon-name="utility:edit" alternative-text="Edit item" data-id={i.itemId} onclick={handleEditROItem}></lightning-button-icon>
+                                                                <lightning-button-icon class="slds-var-m-left_x-small" variant="bare" icon-name="utility:delete" alternative-text="Remove item" data-id={i.itemId} onclick={handleDeleteROItem}></lightning-button-icon>
+                                                            </span>
+                                                        </div>
+                                                        <template lwc:if={i.hasScores}>
+                                                            <div class="slds-var-m-vertical_xx-small">
+                                                                <template lwc:if={i.hasProbability}>
+                                                                    <span class={i.probabilityClass} title="Probability (1-5)">P {i.probability}</span>
+                                                                </template>
+                                                                <template lwc:if={i.hasEffectivity}>
+                                                                    <span class={i.effectivityClass} title="Impact (1-5)">I {i.effectivity}</span>
+                                                                </template>
+                                                                <template lwc:if={i.hasScore}>
+                                                                    <span class={i.scoreClass} title="Score = Probability x Impact (1-25)">Score {i.score}</span>
+                                                                </template>
+                                                            </div>
+                                                        </template>
+                                                        <template for:each={i.extraValues} for:item="x">
+                                                            <div key={x.key} class="slds-text-body_small">{x.label}: {x.value}</div>
+                                                        </template>
+                                                        <template lwc:if={i.hasComments}>
+                                                            <div class="slds-text-body_small slds-text-color_weak">{i.comments}</div>
+                                                        </template>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </template>
+                                        <template lwc:else>
+                                            <p class="slds-text-color_weak slds-var-m-top_x-small">No items yet.</p>
+                                        </template>
+                                    </section>
+                                </template>
+                            </div>
+                        </template>
+                        <template lwc:if={hasOtherSections}>
+                            <template for:each={otherSections} for:item="s">
+                                <section key={s.sectionId} class="slds-box slds-var-m-top_medium" aria-label={s.name}>
+                                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                        <h4 class="slds-text-heading_small">{s.name}</h4>
+                                        <lightning-button label="+ New item" title={s.addLabel} data-id={s.sectionId} onclick={handleNewROItem}></lightning-button>
+                                    </div>
+                                    <template lwc:if={s.hasItems}>
+                                        <table class="slds-table slds-table_cell-buffer slds-var-m-top_x-small">
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <th scope="col">Item</th>
+                                                    <th scope="col">Probability</th>
+                                                    <th scope="col">Impact</th>
+                                                    <th scope="col" title="Score = Probability x Impact (1-25). It ranks the items within a section.">Score</th>
+                                                    <th scope="col">Details</th>
+                                                    <th scope="col"><span class="slds-assistive-text">Actions</span></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={s.items} for:item="i">
+                                                    <tr key={i.itemId}>
+                                                        <td>{i.title}</td>
+                                                        <td><template lwc:if={i.hasProbability}><span class={i.probabilityClass}>{i.probability}</span></template></td>
+                                                        <td><template lwc:if={i.hasEffectivity}><span class={i.effectivityClass}>{i.effectivity}</span></template></td>
+                                                        <td><template lwc:if={i.hasScore}><span class={i.scoreClass}>{i.score}</span></template></td>
+                                                        <td>
+                                                            <template for:each={i.extraValues} for:item="x">
+                                                                <div key={x.key} class="slds-text-body_small">{x.label}: {x.value}</div>
+                                                            </template>
+                                                            <div class="slds-text-body_small slds-text-color_weak">{i.comments}</div>
+                                                        </td>
+                                                        <td>
+                                                            <lightning-button-icon variant="bare" icon-name="utility:edit" alternative-text="Edit item" data-id={i.itemId} onclick={handleEditROItem}></lightning-button-icon>
+                                                            <lightning-button-icon class="slds-var-m-left_x-small" variant="bare" icon-name="utility:delete" alternative-text="Remove item" data-id={i.itemId} onclick={handleDeleteROItem}></lightning-button-icon>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </template>
+                                    <template lwc:else>
+                                        <p class="slds-text-color_weak slds-var-m-top_x-small">No items yet.</p>
+                                    </template>
+                                </section>
+                            </template>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p>No Risks &amp; Opportunities sections are set up for your country yet.</p>
+                    </template>
+                    <template lwc:if={showROForm}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-label={roFormTitle} class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-modal__title slds-hyphenate">{roFormTitle}</h2>
+                                </header>
+                                <div class="slds-modal__content slds-var-p-around_medium">
+                                    <lightning-input class="ro-input" label="Title" value={roForm.title} maxlength="255" data-field="title" required onchange={handleROFormChange}></lightning-input>
+                                    <template lwc:if={roForm.showScores}>
+                                        <lightning-input class="ro-input" type="number" label="Probability (1-5)" min="1" max="5" step="1" value={roForm.probability} data-field="probability" onchange={handleROFormChange}></lightning-input>
+                                        <lightning-input class="ro-input" type="number" label="Impact (1-5)" min="1" max="5" step="1" value={roForm.effectivity} data-field="effectivity" onchange={handleROFormChange}></lightning-input>
+                                    </template>
+                                    <template for:each={roForm.extraFields} for:item="f">
+                                        <lightning-input key={f.fieldId} class="ro-input" type={f.inputType} step="any" label={f.name} value={f.value} data-id={f.fieldId} onchange={handleROExtraChange}></lightning-input>
+                                    </template>
+                                    <lightning-textarea label="Comment" value={roForm.comments} data-field="comments" onchange={handleROFormChange}></lightning-textarea>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning-button label="Cancel" onclick={handleCancelROItem}></lightning-button>
+                                    <lightning-button class="slds-var-m-left_x-small" variant="brand" label="Save" onclick={handleSaveROItem}></lightning-button>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Trade Terms">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">Term</th>
+                                <th scope="col">Current year</th>
+                                <th scope="col">Proposed next year</th>
+                                <th scope="col">Change</th>
+                                <th scope="col">Est. impact (EUR 000s)</th>
+                                <th scope="col">Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={tradeRows} for:item="r">
+                                <tr key={r.term}>
+                                    <th scope="row">{r.term}</th>
+                                    <td>
+                                        <lightning-input class="trade-input" type={r.inputType} step="any" label="Current year" variant="label-hidden" value={r.currentYear} data-term={r.term} data-field="currentYear" onchange={handleTradeChange}></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-input class="trade-input" type={r.inputType} step="any" label="Proposed next year" variant="label-hidden" value={r.proposedNextYear} data-term={r.term} data-field="proposedNextYear" onchange={handleTradeChange}></lightning-input>
+                                    </td>
+                                    <td><strong class={r.changeClass}>{r.changeText}</strong></td>
+                                    <td>
+                                        <lightning-input class="trade-input" type="number" step="any" label="Est. impact" variant="label-hidden" value={r.estImpact} data-term={r.term} data-field="estImpact" onchange={handleTradeChange}></lightning-input>
+                                        <strong class={r.impactClass}>{r.impactText}</strong>
+                                    </td>
+                                    <td>
+                                        <lightning-input class="trade-input" label="Comments" variant="label-hidden" maxlength="255" value={r.comments} data-term={r.term} data-field="comments" onchange={handleTradeChange}></lightning-input>
+                                    </td>
+                                </tr>
+                            </template>
+                            <tr class="slds-text-title_bold">
+                                <th scope="row">Total</th>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td><strong class={tradeTotalClass}>{tradeTotalText}</strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="slds-var-m-top_small">
+                        <lightning-button variant="brand" label="Save trade terms" onclick={handleSaveTradeTerms}></lightning-button>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="Action Plan">
+                    <article class="slds-card">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name="standard:task" size="small" alternative-text="Action Plan"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h2 class="slds-card__header-title">{cardTitle}</h2>
+                            </div>
+                            <div class="slds-no-flex">
+                                <lightning-button label="New mission" onclick={handleNewMission}></lightning-button>
+                                <lightning-button class="slds-var-m-left_x-small" variant="brand" label="New task" onclick={handleNewTask}></lightning-button>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                    <template lwc:if={showTaskForm}>
+                        <section class="slds-box slds-var-m-bottom_medium" aria-label={formTitle}>
+                            <h4 class="slds-text-heading_small">{formTitle}</h4>
+                            <template lwc:if={showMissionPicker}>
+                                <lightning-radio-group class="task-input" label="Source" options={typeOptions} value={taskForm.taskType} data-field="taskType" type="button" onchange={handleFormChange}></lightning-radio-group>
+                                <lightning-combobox label="Mission (optional)" options={missionOptions} value={taskForm.parentId} data-field="parentId" onchange={handleFormChange}></lightning-combobox>
+                            </template>
+                            <template lwc:if={isNationalTask}>
+                                <lightning-combobox class="task-input" label="National task" options={nationalOptions} value={taskForm.nationalTaskId} data-field="nationalTaskId" required onchange={handleFormChange}></lightning-combobox>
+                            </template>
+                            <template lwc:if={isPersonalTask}>
+                                <lightning-input class="task-input" label="Description" value={taskForm.description} maxlength="255" data-field="description" required onchange={handleFormChange}></lightning-input>
+                                <lightning-input type="checkbox" label="Apply to national" checked={taskForm.applyToNational} data-field="applyToNational" onchange={handleFormChange}></lightning-input>
+                            </template>
+                            <lightning-input type="date" label="Due date" value={taskForm.dueDate} data-field="dueDate" onchange={handleFormChange}></lightning-input>
+                            <lightning-combobox label="Status" options={statusOptions} value={taskForm.status} data-field="status" onchange={handleFormChange}></lightning-combobox>
+                            <lightning-textarea label="Comments" value={taskForm.comments} data-field="comments" onchange={handleFormChange}></lightning-textarea>
+                            <lightning-combobox label="Competing offer" options={offerOptions} value={taskForm.offerId} data-field="offerId" onchange={handleFormChange}></lightning-combobox>
+                            <lightning-combobox label="Relates to" options={relatesToTypeOptions} value={taskForm.relatesToType} data-field="relatesToType" onchange={handleRelatesToTypeChange}></lightning-combobox>
+                            <template lwc:if={hasRelatesToType}>
+                                <lightning-combobox label="Relates to item" options={relatesToItemOptions} value={taskForm.relatesToId} onchange={handleRelatesToItemChange}></lightning-combobox>
+                            </template>
+                            <div class="slds-var-m-top_small">
+                                <lightning-button variant="brand" label="Save task" onclick={handleSaveTask}></lightning-button>
+                                <lightning-button class="slds-var-m-left_x-small" label="Cancel" onclick={handleCancelTask}></lightning-button>
+                            </div>
+                        </section>
+                    </template>
+                    <template lwc:if={showCloseForm}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Close task" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-modal__title slds-hyphenate">{closeFormTitle}</h2>
+                                </header>
+                                <div class="slds-modal__content slds-p-around_medium">
+                                    <template lwc:if={showReceivedHelp}>
+                                        <lightning-radio-group label="Received help?" options={receivedHelpOptions} value={closeForm.receivedHelp} data-field="receivedHelp" type="button" onchange={handleCloseFormChange}></lightning-radio-group>
+                                    </template>
+                                    <lightning-combobox label="Assessment" options={assessmentOptions} value={closeForm.assessment} data-field="assessment" onchange={handleCloseFormChange}></lightning-combobox>
+                                    <lightning-textarea label="Closing comments" value={closeForm.closingComments} data-field="closingComments" onchange={handleCloseFormChange}></lightning-textarea>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning-button label="Cancel" onclick={handleCancelClose}></lightning-button>
+                                    <lightning-button class="slds-var-m-left_x-small" variant="brand" label="Close task" onclick={handleConfirmClose}></lightning-button>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                    <template lwc:if={showReopen}>
+                        <section role="alertdialog" tabindex="-1" aria-modal="true" aria-label="Reopen task" class="slds-modal slds-fade-in-open slds-modal_prompt">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-modal__title slds-hyphenate">Reopen task?</h2>
+                                </header>
+                                <div class="slds-modal__content slds-p-around_medium">
+                                    <p>The task goes back to <b>In Progress</b>. The closing values (assessment, comments, help answer) are kept.</p>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning-button label="Cancel" onclick={handleCancelReopen}></lightning-button>
+                                    <lightning-button class="slds-var-m-left_x-small" variant="brand" label="Reopen" onclick={handleConfirmReopen}></lightning-button>
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </template>
+                    <template lwc:if={hasTasks}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Priority</th>
+                                    <th scope="col">Relates to</th>
+                                    <th scope="col">Source</th>
+                                    <th scope="col">Due</th>
+                                    <th scope="col">Status / progress</th>
+                                    <th scope="col"><span class="slds-assistive-text">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={planRows} for:item="r">
+                                    <tr key={r.key} class={r.rowClass}>
+                                        <template lwc:if={r.isGroup}>
+                                            <td colspan="7">
+                                                <lightning-button-icon variant="bare" icon-name={r.toggleIcon} alternative-text={r.toggleLabel} data-id={r.taskId} onclick={handleToggleGroup}></lightning-button-icon>
+                                                <strong class="slds-var-m-left_xx-small">{r.label}</strong>
+                                            </td>
+                                        </template>
+                                        <template lwc:else>
+                                            <td class={r.indentClass} title={r.tooltip}>
+                                                <template lwc:if={r.isMission}>
+                                                    <lightning-button-icon variant="bare" icon-name={r.toggleIcon} alternative-text={r.toggleLabel} data-id={r.taskId} onclick={handleToggleGroup}></lightning-button-icon>
+                                                    <span class="slds-badge slds-badge_inverse slds-var-m-left_xx-small">Mission</span>
+                                                    <strong class="slds-var-m-left_xx-small">{r.label}</strong>
+                                                </template>
+                                                <template lwc:if={r.isTask}>
+                                                    <span class="slds-badge slds-badge_lightest">Task</span>
+                                                    <span class="slds-var-m-left_xx-small">{r.label}</span>
+                                                    <template lwc:if={r.hasParent}>
+                                                        <div class="slds-text-body_small slds-text-color_weak">Mission: {r.parentName}</div>
+                                                    </template>
+                                                </template>
+                                                <template lwc:if={r.isStep}>
+                                                    <span class="slds-badge slds-badge_lightest">Step</span>
+                                                    <span class="slds-var-m-left_xx-small">{r.label}</span>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={r.priority}>
+                                                    <span class="slds-badge">{r.priority}</span>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={r.hasRelatesTo}>
+                                                    <span class="slds-badge slds-badge_lightest">{r.relatesToType}</span>
+                                                    <span class="slds-var-m-left_xx-small">{r.relatesTo}</span>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={r.isTask}>
+                                                    <template lwc:if={r.isPersonal}>
+                                                        <span class="slds-badge">Personal</span>
+                                                        <template lwc:if={r.pending}>
+                                                            <span class="slds-badge slds-theme_warning slds-var-m-left_xx-small">Pending approval</span>
+                                                        </template>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <span class="slds-badge slds-theme_info">National</span>
+                                                    </template>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-formatted-date-time value={r.dueDate} year="numeric" month="short" day="2-digit" time-zone="UTC"></lightning-formatted-date-time>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={r.isMission}>
+                                                    <div class="slds-text-body_small">{r.progressText}</div>
+                                                    <div class="slds-progress-bar slds-progress-bar_x-small mission-progress" role="presentation">
+                                                        <span class="slds-progress-bar__value slds-progress-bar__value_success" style={r.progressStyle}></span>
+                                                    </div>
+                                                </template>
+                                                <template lwc:else>
+                                                    <span class={r.statusClass}>{r.status}</span>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <template lwc:if={r.isDone}>
+                                                    <lightning-button variant="base" label="Reopen" data-id={r.taskId} onclick={handleReopenTask}></lightning-button>
+                                                </template>
+                                                <template lwc:if={r.canClose}>
+                                                    <lightning-button class="slds-var-m-right_small" variant="base" label="Close" data-id={r.taskId} onclick={handleCloseTask}></lightning-button>
+                                                </template>
+                                                <template lwc:if={r.editable}>
+                                                    <lightning-button-icon variant="bare" icon-name="utility:edit" alternative-text="Edit" data-id={r.taskId} onclick={handleEditTask}></lightning-button-icon>
+                                                    <lightning-button-icon class="slds-var-m-left_small" variant="bare" icon-name="utility:delete" alternative-text="Delete" data-id={r.taskId} onclick={handleDeleteTask}></lightning-button-icon>
+                                                </template>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template lwc:else>
+                        <p>No tasks in the Action Plan yet.</p>
+                    </template>
+                    </div>
+                    </article>
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </lightning-card>
+</template>

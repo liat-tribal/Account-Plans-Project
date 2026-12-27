@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Custom_Section_Name__c</fullName>
+            <label>Custom Section Name</label>
+            <description>Free-text section name used when &#x27;Other&#x27; is picked instead of an admin-defined section.</description>
+            <type>Text</type>
+            <length>80</length>
+            <required>false</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+        </CustomField>

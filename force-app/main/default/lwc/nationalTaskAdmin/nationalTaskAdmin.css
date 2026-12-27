@@ -1,0 +1,16 @@
+.kpi {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    border: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    background: var(--slds-g-color-surface-container-1, #fff);
+    text-align: center;
+}
+
+.kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.kpi-label {
+    color: var(--slds-g-color-on-surface-2, #5c5c5c);
+}

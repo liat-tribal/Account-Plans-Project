@@ -1,0 +1,114 @@
+<template>
+    <lightning-card title="R&O Admin · Germany" icon-name="standard:custom">
+        <lightning-button slot="actions" label="Add section" onclick={handleNewSection}></lightning-button>
+        <div class="slds-var-p-horizontal_medium admin">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={hasError}>
+                <div class="slds-text-color_error slds-var-m-bottom_small" role="alert">{errorMessage}</div>
+            </template>
+
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                    <template lwc:if={hasSections}>
+                        <ul class="section-list">
+                            <template for:each={sectionList} for:item="s">
+                                <li key={s.sectionId} class={s.itemClass}>
+                                    <button type="button" class="section-select slds-button" data-id={s.sectionId} onclick={handleSelectSection}>
+                                        <span class="slds-truncate">{s.name}</span>
+                                        <span class={s.badgeClass}>{s.marker}</span>
+                                        <template lwc:if={s.inactive}>
+                                            <span class="slds-badge">Inactive</span>
+                                        </template>
+                                    </button>
+                                    <span class="section-move">
+                                        <lightning-button-icon icon-name="utility:arrowup" size="xx-small" variant="bare" alternative-text="Move up" data-id={s.sectionId} data-dir="-1" disabled={s.isFirst} onclick={handleMoveSection}></lightning-button-icon>
+                                        <lightning-button-icon icon-name="utility:arrowdown" size="xx-small" variant="bare" alternative-text="Move down" data-id={s.sectionId} data-dir="1" disabled={s.isLast} onclick={handleMoveSection}></lightning-button-icon>
+                                    </span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <p>No R&amp;O sections defined for your country yet.</p>
+                    </template>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                    <template lwc:if={hasDraft}>
+                        <h3 class="slds-text-heading_small slds-var-m-bottom_small">{editTitle}</h3>
+                        <lightning-input label="Section name" data-field="name" value={draft.name} onchange={handleDraftInput} required></lightning-input>
+                        <lightning-input type="toggle" label="Polarity" checked={isPositive} message-toggle-active="+ Positive" message-toggle-inactive="− Negative" onchange={handlePolarityToggle}></lightning-input>
+                        <lightning-input type="checkbox" label="Show Probability &amp; Impact" data-field="showProbabilityEffectivity" checked={draft.showProbabilityEffectivity} onchange={handleDraftInput}></lightning-input>
+                        <lightning-input type="checkbox" label="Active" data-field="active" checked={draft.active} onchange={handleDraftInput}></lightning-input>
+                        <lightning-textarea label="Comments" data-field="comments" value={draft.comments} max-length="5000" onchange={handleDraftInput}></lightning-textarea>
+
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-top_medium">
+                            <h4 class="slds-text-heading_small">Fields in this section</h4>
+                            <lightning-button label="Add field" onclick={handleNewField}></lightning-button>
+                        </div>
+
+                        <template lwc:if={showFieldForm}>
+                            <div class="form-panel slds-var-m-top_small">
+                                <h4 class="slds-text-title_caps slds-var-m-bottom_x-small">{fieldFormTitle}</h4>
+                                <lightning-input label="Field label" data-field="name" value={fieldForm.name} onchange={handleFieldInput} required></lightning-input>
+                                <lightning-combobox label="Field type" data-field="fieldType" value={fieldForm.fieldType} options={fieldTypeOptions} onchange={handleFieldInput}></lightning-combobox>
+                                <lightning-input type="checkbox" label="Active" data-field="active" checked={fieldForm.active} onchange={handleFieldInput}></lightning-input>
+                                <lightning-input label="Comments" data-field="comments" value={fieldForm.comments} onchange={handleFieldInput}></lightning-input>
+                                <div class="slds-var-m-top_small">
+                                    <lightning-button label="Cancel" onclick={handleCancelField}></lightning-button>
+                                    <lightning-button variant="brand" label="Apply" class="slds-var-m-left_x-small" onclick={handleApplyField}></lightning-button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-var-m-top_x-small">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Field</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Active</th>
+                                    <th scope="col">Comments</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={fieldRows} for:item="f">
+                                    <tr key={f.key}>
+                                        <td>{f.name}</td>
+                                        <td>{f.fieldType}</td>
+                                        <td><lightning-input type="checkbox" label="Active" variant="label-hidden" checked={f.active} disabled></lightning-input></td>
+                                        <td>{f.comments}</td>
+                                        <td class="row-actions">
+                                            <lightning-button label="Edit" variant="base" data-index={f.index} onclick={handleEditField}></lightning-button>
+                                            <span class="slds-var-m-horizontal_x-small">·</span>
+                                            <template lwc:if={f.canRemove}>
+                                                <lightning-button label="Remove" variant="base" data-index={f.index} onclick={handleRemoveField}></lightning-button>
+                                            </template>
+                                            <template lwc:else>
+                                                <lightning-button label={f.toggleLabel} variant="base" data-index={f.index} onclick={handleToggleField}></lightning-button>
+                                            </template>
+                                            <lightning-button-icon icon-name="utility:arrowup" size="xx-small" variant="bare" alternative-text="Move up" class="slds-var-m-left_x-small" data-index={f.index} data-dir="-1" disabled={f.isFirst} onclick={handleMoveField}></lightning-button-icon>
+                                            <lightning-button-icon icon-name="utility:arrowdown" size="xx-small" variant="bare" alternative-text="Move down" data-index={f.index} data-dir="1" disabled={f.isLast} onclick={handleMoveField}></lightning-button-icon>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <template lwc:if={hasFields}></template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak slds-var-m-top_x-small">No fields in this section yet.</p>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <template lwc:if={hasDraft}>
+            <div slot="footer" class="slds-text-align_right">
+                <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                <lightning-button variant="brand" label="Save" class="slds-var-m-left_x-small" onclick={handleSave}></lightning-button>
+            </div>
+        </template>
+    </lightning-card>
+</template>

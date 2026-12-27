@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Planned_Share_Gain__c</fullName>
+            <label>Planned Share Gain</label>
+            <description>Share of the customer&#x27;s wallet we plan to win from this competitor.</description>
+            <type>Percent</type>
+            <precision>5</precision>
+            <scale>2</scale>
+            <required>false</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+        </CustomField>

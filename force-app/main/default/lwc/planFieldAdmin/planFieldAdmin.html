@@ -1,0 +1,67 @@
+<template>
+    <lightning-card title="Plan Fields Admin" icon-name="standard:custom">
+        <lightning-button slot="actions" label="New field" onclick={handleNew}></lightning-button>
+        <div class="slds-var-p-horizontal_medium admin">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={hasError}>
+                <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:if={showForm}>
+                <div class="form-panel slds-var-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-var-m-bottom_small">{formTitle}</h3>
+                    <lightning-input label="Field label" data-field="name" value={form.name} onchange={handleInput} required></lightning-input>
+                    <lightning-combobox label="Area" data-field="area" value={form.area} options={areaOptions} onchange={handleInput}></lightning-combobox>
+                    <lightning-combobox label="Field type" data-field="fieldType" value={form.fieldType} options={typeOptions} onchange={handleInput}></lightning-combobox>
+                    <template lwc:if={showOptions}>
+                        <lightning-textarea label={optionsLabel} data-field="options" value={form.options} max-length="5000" onchange={handleInput}></lightning-textarea>
+                    </template>
+                    <lightning-input type="number" label="Display order" data-field="displayOrder" value={form.displayOrder} onchange={handleInput}></lightning-input>
+                    <lightning-input type="checkbox" label="Active" data-field="active" checked={form.active} onchange={handleInput}></lightning-input>
+                    <div class="slds-var-m-top_small">
+                        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                        <lightning-button variant="brand" label="Save field" class="slds-var-m-left_x-small" onclick={handleSave}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template for:each={groups} for:item="g">
+                <div key={g.area} class="group-block slds-var-m-bottom_medium">
+                    <h3 class="slds-text-heading_small">{g.area}</h3>
+                    <template lwc:if={g.hasRows}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-var-m-top_x-small">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Label</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Order</th>
+                                    <th scope="col">Active</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={g.rows} for:item="d">
+                                    <tr key={d.definitionId}>
+                                        <td>{d.name}</td>
+                                        <td>{d.fieldType}</td>
+                                        <td>{d.displayOrder}</td>
+                                        <td><lightning-input type="checkbox" label="Active" variant="label-hidden" checked={d.active} disabled></lightning-input></td>
+                                        <td><lightning-button label="Edit" variant="base" data-id={d.definitionId} onclick={handleEdit}></lightning-button>
+                                            <span class="slds-var-m-horizontal_x-small">·</span>
+                                            <lightning-button label={d.toggleLabel} variant="base" data-id={d.definitionId} onclick={handleToggleActive}></lightning-button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template lwc:else>
+                        <p class="slds-text-color_weak">No fields defined for your country yet.</p>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

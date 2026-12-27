@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+            <label>Account Plan User</label>
+            <description>Access to the Accounts Plan screen for sales reps</description>
+            
+            <!-- Object Permissions - Full CRUD for LLM-authored custom objects (CustomObjects), least-privilege for derivation-only standard objects (StandardObjectPermissions, e.g. PermSetType='chatRep'). Both fold into this one block via permission_set_template_renderer.build_object_permissions; the CRUD flags are render-only and deliberately absent from the LLD schema. -->
+            
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account_Plan__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Competing_Offer__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Account_Plan_Task__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>National_Task__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Plan_Project__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>true</allowCreate>
+                <allowDelete>true</allowDelete>
+                <allowEdit>true</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Task_Mission__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Invoice__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+
+            <objectPermissions>
+                <allowCreate>false</allowCreate>
+                <allowDelete>false</allowDelete>
+                <allowEdit>false</allowEdit>
+                <allowRead>true</allowRead>
+                <modifyAllRecords>false</modifyAllRecords>
+                <object>Invoice_Line_Item__c</object>
+                <viewAllRecords>false</viewAllRecords>
+            </objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Contact_Influence__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Product__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Activity__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Priority__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Trade_Term__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_RO_Item__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>RO_Section__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>RO_Field__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Incentive__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account_Plan_Crop_Brand__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+            
+
+            <!-- Field Permissions - Make custom fields visible and editable based on isEditable (required fields are excluded) -->
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Contact.Relationship_Rating__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Contact.Rating_Comments__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan__c.Growth_Percent__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan__c.Share_of_Wallet__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Competing_Offer__c.Share_of_Wallet__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Competing_Offer__c.Planned_Share_Gain__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Competing_Offer__c.Year__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Task_Description__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Status__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Due_Date__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Competing_Offer__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.National_Task__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan_Task__c.Promotion_Status__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>false</editable>
+                
+                <field>Account_Plan__c.Target_Sales__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan__c.Last_Year_Sales__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan__c.Distributor_Potential__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>Account_Plan__c.Estimated_Sales_for_the_Year__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Details__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Active__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                
+                <editable>true</editable>
+                
+                <field>National_Task__c.Source_Task__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Account_Plan_Task__c.Approver_Queue__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Account_Plan_Task__c.Plan_Project__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Project__c.Due_Date__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Project__c.Goal__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Plan_Project__c.Status__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Task_Mission__c.Due_Date__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>true</editable>
+                <field>Task_Mission__c.Status__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice__c.Total_Invoice_Value__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice__c.Invoice_Date__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice__c.Invoice_Credit_Note_type__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice_Line_Item__c.Invoice_Value__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice_Line_Item__c.Product_Name__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+            <fieldPermissions>
+                <editable>false</editable>
+                <field>Invoice_Line_Item__c.Brand__c</field>
+                <readable>true</readable>
+            </fieldPermissions>
+
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Activity__c.How_We_Win__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Activity__c.Value_to_Win__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Contact_Influence__c.Contact__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Contact_Influence__c.Influence_on_Customers__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Contact_Influence__c.Unique_Key__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Priority__c.Description__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Priority__c.Priority_Order__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Brand__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Growth_Percent__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Growth_Value__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Last_Year_Sales__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Product_Name__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Segment__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>false</editable><field>Account_Plan_Product__c.Target_Sales__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Field_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Section__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Assessment__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Needs_Help_From__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Received_Help__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Relates_To_Id__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Relates_To_Type__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Relates_To__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Current_Year__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Est_Impact__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Proposed_Next_Year__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Supports_Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan__c.Growth_View__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Competing_Offer__c.How_We_Win__c</field><readable>true</readable></fieldPermissions>
+
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Activity__c.Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Crop_Brand__c.Brand__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Crop_Brand__c.Crop__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Crop_Brand__c.How_We_Win__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Crop_Brand__c.Unique_Key__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Close_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.National_Details__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Start_Date__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Competing_Offer__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Est_Cost__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Incentive_Value__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Payment_Timing__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Scope__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Supports_Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Target_Threshold__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Trigger_KPI__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Custom_Section_Name__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Effectivity__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_RO_Item__c.Probability__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>false</editable><field>Account_Plan_RO_Item__c.Score__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Closing_Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Est_Value__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Goal__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Parent__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Competing_Offer__c.Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>National_Task__c.Usage_Company__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Plan_Project__c.Assessment__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Plan_Project__c.Closing_Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Plan_Project__c.Priority__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Plan_Project__c.Received_Help__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Field__c.Active__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Field__c.Display_Order__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Section__c.Active__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Section__c.Display_Order__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Section__c.Show_Probability_Effectivity__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Activity__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Activity__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Crop_Brand__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Incentive__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Product__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Approval_Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Approval_Note__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Task__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan_Trade_Term__c.Custom_Values__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>Account_Plan__c.Base_Sales__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>National_Task__c.Comments__c</field><readable>true</readable></fieldPermissions>
+            <fieldPermissions><editable>true</editable><field>RO_Field__c.Comments__c</field><readable>true</readable></fieldPermissions>
+
+            <!-- Tab Settings - Make custom tabs visible -->
+            <tabSettings>
+                <tab>RO_Admin</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+
+            <tabSettings>
+                <tab>Plan_Project__c</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+            <tabSettings>
+                <tab>National_Task__c</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+            <tabSettings>
+                <tab>National_Task_Admin</tab>
+                <visibility>Visible</visibility>
+            </tabSettings>
+            
+            
+            <!-- Application Visibility - Make custom applications available -->
+            
+            <applicationVisibilities>
+                <application>Key_Account_Plans</application>
+                <visible>true</visible>
+            </applicationVisibilities>
+            
+            
+            <!-- Apex Class Access - Grant access to Apex classes -->
+            
+            <classAccesses>
+                <apexClass>AccountPlanController</apexClass>
+                <enabled>true</enabled>
+            </classAccesses>
+            <classAccesses>
+                <apexClass>NationalTaskAdminController</apexClass>
+                <enabled>true</enabled>
+            </classAccesses>
+            <classAccesses>
+                <apexClass>ROAdminController</apexClass>
+                <enabled>true</enabled>
+            </classAccesses><!-- Run Flow Permission - Required when project has screen flows --><hasActivationRequired>false</hasActivationRequired>
+        </PermissionSet>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Term__c</fullName>
+            <label>Term</label>
+            <description>The fixed trade-term row.</description>
+            <type>Picklist</type>
+            <required>true</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            
+            <valueSet>
+                <restricted>true</restricted>
+                <valueSetDefinition>
+                    <sorted>false</sorted>
+                    
+                    <value>
+                        <fullName>Payment terms (days)</fullName>
+                        <default>false</default>
+                        <label>Payment terms (days)</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Early payment discount %</fullName>
+                        <default>false</default>
+                        <label>Early payment discount %</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>On-invoice discount %</fullName>
+                        <default>false</default>
+                        <label>On-invoice discount %</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Off-invoice / year-end rebate %</fullName>
+                        <default>false</default>
+                        <label>Off-invoice / year-end rebate %</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Early order / pre-season discount %</fullName>
+                        <default>false</default>
+                        <label>Early order / pre-season discount %</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Price list / price protection</fullName>
+                        <default>false</default>
+                        <label>Price list / price protection</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Delivery terms</fullName>
+                        <default>false</default>
+                        <label>Delivery terms</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Marketing / co-op fund</fullName>
+                        <default>false</default>
+                        <label>Marketing / co-op fund</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Returns policy</fullName>
+                        <default>false</default>
+                        <label>Returns policy</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Other</fullName>
+                        <default>false</default>
+                        <label>Other</label>
+                    </value>
+                    
+                </valueSetDefinition>
+            </valueSet>
+        </CustomField>

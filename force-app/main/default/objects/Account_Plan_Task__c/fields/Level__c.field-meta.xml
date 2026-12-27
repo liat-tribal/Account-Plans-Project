@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Level__c</fullName>
+            <label>Level</label>
+            <description>Mission, Task or Step level of the Action Plan row.</description>
+            <type>Picklist</type>
+            <required>true</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            
+            <valueSet>
+                <restricted>true</restricted>
+                <valueSetDefinition>
+                    <sorted>false</sorted>
+                    
+                    <value>
+                        <fullName>Mission</fullName>
+                        <default>false</default>
+                        <label>Mission</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Task</fullName>
+                        <default>true</default>
+                        <label>Task</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Step</fullName>
+                        <default>false</default>
+                        <label>Step</label>
+                    </value>
+                    
+                </valueSetDefinition>
+            </valueSet>
+        </CustomField>

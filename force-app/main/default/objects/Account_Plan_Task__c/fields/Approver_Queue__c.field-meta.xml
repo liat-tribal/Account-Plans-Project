@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Approver_Queue__c</fullName>
+            <label>Approver Queue</label>
+            <description>DeveloperName of the country approver queue, stamped before the promotion approval starts so the orchestration can assign the work item without a lookup.</description>
+            <type>Text</type>
+            <length>80</length>
+            <required>false</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+        </CustomField>

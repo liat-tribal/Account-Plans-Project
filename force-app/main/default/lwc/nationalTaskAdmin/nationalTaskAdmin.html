@@ -1,0 +1,134 @@
+<template>
+    <lightning-card title="National Tasks Admin" icon-name="standard:task">
+        <lightning-button slot="actions" label="New National Task" variant="brand" onclick={handleNew}></lightning-button>
+
+        <div class="slds-p-horizontal_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">{error}</div>
+            </template>
+
+            <div class="kpis slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col kpi">
+                    <div class="kpi-value">{activeCount}</div>
+                    <div class="kpi-label">Active tasks</div>
+                </div>
+                <div class="slds-col kpi">
+                    <div class="kpi-value">{pendingCount}</div>
+                    <div class="kpi-label">Pending promotions</div>
+                </div>
+                <div class="slds-col kpi">
+                    <div class="kpi-value">{usedInPlansCount}</div>
+                    <div class="kpi-label">Used in plans</div>
+                </div>
+            </div>
+
+            <lightning-tabset>
+                <lightning-tab label="National Tasks">
+                    <div class="slds-grid slds-gutters slds-m-bottom_small">
+                        <div class="slds-col slds-size_2-of-3">
+                            <lightning-input type="search" label="Search" variant="label-hidden"
+                                placeholder="Search tasks" onchange={handleSearch}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <lightning-combobox label="Status" variant="label-hidden" value={activeFilter}
+                                options={filterOptions} onchange={handleFilter}></lightning-combobox>
+                        </div>
+                    </div>
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </template>
+                    <template if:false={hasTasks}>
+                        <p class="slds-text-color_weak">No national tasks found.</p>
+                    </template>
+                    <template if:true={hasTasks}>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Task</th>
+                                    <th scope="col">Details</th>
+                                    <th scope="col">Active</th>
+                                    <th scope="col">Used in plans</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={tasks} for:item="t">
+                                    <tr key={t.id}>
+                                        <td>{t.name}</td>
+                                        <td>{t.details}</td>
+                                        <td><lightning-input type="checkbox" checked={t.active} disabled
+                                            label="Active" variant="label-hidden"></lightning-input></td>
+                                        <td>{t.usageCount}</td>
+                                        <td>
+                                            <lightning-button-icon icon-name="utility:edit" alternative-text="Edit"
+                                                data-id={t.id} onclick={handleEdit}></lightning-button-icon>
+                                            <template lwc:if={t.isUsed}>
+                                                <lightning-button label={t.toggleLabel} variant="base"
+                                                    data-id={t.id} onclick={handleToggleActive}></lightning-button>
+                                            </template>
+                                            <template lwc:else>
+                                                <lightning-button-icon icon-name="utility:delete" alternative-text="Delete"
+                                                    data-id={t.id} onclick={handleDelete}></lightning-button-icon>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Pending Promotions">
+                    <template if:false={hasPending}>
+                        <p class="slds-text-color_weak">No promotions are waiting for approval.</p>
+                    </template>
+                    <template if:true={hasPending}>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">Task</th>
+                                    <th scope="col">Requested by</th>
+                                    <th scope="col">Account plan</th>
+                                    <th scope="col">Country</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={pending} for:item="p">
+                                    <tr key={p.id}>
+                                        <td>{p.description}</td>
+                                        <td>{p.requestedBy}</td>
+                                        <td>{p.planName}</td>
+                                        <td>{p.usageCompany}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </lightning-card>
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading" class="slds-modal__title slds-hyphenate">{modalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea label="Details" value={editDetails}
+                        onchange={handleDetailsChange}></lightning-textarea>
+                    <lightning-input type="checkbox" label="Active" checked={editActive}
+                        onchange={handleActiveChange}></lightning-input>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+                    <lightning-button label="Save" variant="brand" class="slds-m-left_x-small"
+                        onclick={handleSave}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

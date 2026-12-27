@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Target_Sales__c</fullName>
+            <label>Target Sales</label>
+            <description>Target sales = Last Year Sales x (1 + Growth %).</description>
+            <type>Currency</type>
+            <formula>Last_Year_Sales__c * (1 + BLANKVALUE(Growth_Percent__c, 0))</formula>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            
+            <!-- Scale and Precision for Number, Currency, and Percent return types -->
+            
+            
+            <scale>18</scale>
+            <precision>2</precision>
+            
+            
+            <inlineHelpText>Last year sales multiplied by (1 + growth %). Blank values count as zero.</inlineHelpText>
+        </CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Parent__c</fullName>
+            <label>Parent</label>
+            <description>A task points to its mission (optional), a step to its task.</description>
+            <type>Lookup</type>
+            <required>false</required>
+            <referenceTo>Account_Plan_Task__c</referenceTo>
+            <relationshipLabel>Children</relationshipLabel>
+            <relationshipName>Children</relationshipName>
+            <deleteConstraint>SetNull</deleteConstraint>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            <unique>false</unique>
+            <externalId>false</externalId>
+        </CustomField>

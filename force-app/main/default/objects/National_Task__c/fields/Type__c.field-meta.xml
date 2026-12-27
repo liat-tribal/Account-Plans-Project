@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Type__c</fullName>
+            <label>Type</label>
+            <description>Mission or Task; shown as a badge in the National Tasks Pool and copied from the promoted plan row&#x27;s Level.</description>
+            <type>Picklist</type>
+            <required>true</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            
+            <valueSet>
+                <restricted>true</restricted>
+                <valueSetDefinition>
+                    <sorted>false</sorted>
+                    
+                    <value>
+                        <fullName>Task</fullName>
+                        <default>true</default>
+                        <label>Task</label>
+                    </value>
+                    
+                    <value>
+                        <fullName>Mission</fullName>
+                        <default>false</default>
+                        <label>Mission</label>
+                    </value>
+                    
+                </valueSetDefinition>
+            </valueSet>
+        </CustomField>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Growth_View__c</fullName>
+            <label>Growth View</label>
+            <description>Chosen growth view, reopened next time the plan is opened.</description>
+            <type>Picklist</type>
+            <required>false</required>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            
+            <valueSet>
+                <restricted>true</restricted>
+                <valueSetDefinition>
+                    <sorted>false</sorted>
+                    
+                    <value>
+                        <fullName>By competitor</fullName>
+                        <default>true</default>
+                        <label>By competitor</label>
+                    </value>
+
+                    <value>
+                        <fullName>By segment &amp; brand</fullName>
+                        <default>false</default>
+                        <label>By segment &amp; brand</label>
+                    </value>
+
+                    <value>
+                        <fullName>By crop &amp; brand</fullName>
+                        <default>false</default>
+                        <label>By crop &amp; brand</label>
+                    </value>
+                    
+                </valueSetDefinition>
+            </valueSet>
+        </CustomField>

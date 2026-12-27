@@ -1,0 +1,52 @@
+:host {
+    display: block;
+}
+
+.admin {
+    position: relative;
+    min-height: 6rem;
+    color: var(--slds-g-color-neutral-base-10, #181818);
+}
+
+.form-panel {
+    padding: var(--slds-g-spacing-4, 1rem);
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
+.section-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.section-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-2, 0.5rem);
+    border-bottom: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+.section-item_selected {
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    font-weight: bold;
+}
+
+.section-select {
+    display: flex;
+    flex: 1;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.section-move {
+    display: flex;
+    gap: var(--slds-g-spacing-1, 0.25rem);
+}
+
+.row-actions {
+    white-space: nowrap;
+}

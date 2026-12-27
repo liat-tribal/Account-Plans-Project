@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+            <fullName>Crop__c</fullName>
+            <label>Crop</label>
+            <description>Crop (from the Crop master) this row belongs to.</description>
+            <type>Lookup</type>
+            <required>false</required>
+            <referenceTo>Crop__c</referenceTo>
+            <relationshipLabel>Crop Brand Rows</relationshipLabel>
+            <relationshipName>Account_Plan_Crop_Brands</relationshipName>
+            <deleteConstraint>SetNull</deleteConstraint>
+            <trackHistory>false</trackHistory>
+            
+            <!-- Field Level Security - Visible and Editable for all profiles by default -->
+            <securityClassification>Public</securityClassification>
+            <complianceGroup>None</complianceGroup>
+            <unique>false</unique>
+            <externalId>false</externalId>
+        </CustomField>

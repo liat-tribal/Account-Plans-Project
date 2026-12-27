@@ -1,0 +1,43 @@
+## Overall Risk Assessment
+Overall deployment risk is **medium**. I did not inspect any component code or configuration with the tools, so the analysis below comes only from the change descriptions, the architecture document and the dependency list. The riskiest change is a new before-save flow on `Account_Plan_Task__c`. The `Competing_Offer__c.Year__c` picklist change only appends values, so it is low risk in principle. The record page change touches two Lightning apps.
+
+## Changed Items
+1. **National_Task_Approver_Stamp** (record-triggered flow, new). It is a before-save flow on `Account_Plan_Task__c`. When `Apply_to_National__c = true`, `Task_Type__c = 'Personal'` and `Promotion_Status__c` is Not Requested or Rejected, it stamps `Approver_Queue__c`. It does this by looking up the plan's `Usage_Company__c`, then the `National_Task_Approver__mdt` record, then the queue. If no approver or queue is found, it clears the request. It feeds the `National_Task_Promotion_Approval` orchestration.
+2. **Competing_Offer__c.Year__c** (picklist, modified). The architecture says 2024–2030 are appended and the existing values and default stay unchanged.
+3. **Account_Plan_Record_Page1** (Lightning record page, modified). It hosts `accountPlanWorkspace` and is referenced by the NA_Sales and Phase_215 apps.
+
+None of these three changes touch the Account Visit Map project described in requirements 1–5.
+
+## Impact Details
+
+### Flow National_Task_Approver_Stamp (new)
+- **Risk: Medium (High if mis-built).**
+- It runs on every create or update of `Account_Plan_Task__c`, but its entry criteria limit it to rows flagged Apply to National.
+- It is a before-save flow, so it adds no DML on the task itself.
+- Its Get Records elements add roughly 3 SOQL queries per qualifying transaction (plan, CMDT, Group). That is fine unless the flow is invoked in bulk, so use a bulk-safe design.
+- The Get Records elements sit inside the flow, so avoid putting them in a loop.
+- It must run before the approval orchestration `AOF_NationalTaskPromotion`, which depends on `Approver_Queue__c`. If the stamp fails or the queue is missing, the flow clears `Apply_to_National__c`. The approval then silently never starts, and the user sees nothing happen.
+- `AccountPlanController` also writes `Apply_to_National__c` through `applyToNational`. Test that Apex path, because Apex DML triggers the flow too.
+- Make sure `National_Task_Approver__mdt` has a record for every country in use. Also confirm the queue DeveloperNames exist in the target org.
+- **Action:** Deploy the CMDT records and queues first. Test with bulk-loaded tasks. Make sure the flow does not use `assignNullValuesIfNoRecordFound` together with `storeOutputAutomatically`.
+
+### Competing_Offer__c.Year__c picklist
+- **Risk: Low–Medium.**
+- Existing data and the default are unchanged. If the deploy replaces the value set instead of appending, existing records could become invalid or the default could change.
+- The `Year__c` field is used by these components:
+  - `Competing_Offer__c.Competing_Offer__c` field: **Low**. Any restricted-picklist or dependency check should only be re-validated.
+  - Page layout `Competing_Offer__c-Competing Offer Layout`: **Low**. The picklist is shown there and the new values just appear.
+  - Permission sets `R2_Competitor_Intelligence_General` and `R2_Competitor_Intelligence_Management`: **Low**. Field permissions are unchanged.
+  - Flow `New_Competing_Offer`: **Low–Medium**. If it sets `Year__c` from a formula or constant, confirm the values are still valid. It is the only automation in the affected list that I would verify.
+  - Roughly 600+ transitive users, the groups, approval processes, workflow alerts and 15 flows (GDPR, FR_*, IT_*, Ticket_Closed and so on): **Low**. These were pulled in only through the permission set and sharing chain, with no direct use of `Year__c`. No action is needed beyond smoke testing.
+- **Action:** Confirm the deploy appends the values and keeps the default. Do a regression check on `New_Competing_Offer` and any reports that group by year.
+
+### Lightning record page Account_Plan_Record_Page1
+- **Risk: Low–Medium.**
+- Apps NA_Sales (`02u3a0000019wHTAAY`) and Phase_215 (`02u3a0000015kAuAAI`) both reference the page as an action override or assignment.
+- The page now embeds `accountPlanWorkspace`. That component's `AccountPlanController` is still `hld_task_state: pending`. If the component or class is not deployed first, the page deploy fails.
+- Users of those two apps who lack the `Account_Plan_User` permission set could see errors or empty content.
+- **Action:** Deploy the `accountPlanWorkspace` component and `AccountPlanController` before the page. Check page assignments in both apps and assign `Account_Plan_User` to the right users.
+
+## Components To Deactivate
+None. The existing automations on `Account_Plan_Task__c` that were shown are the project's own approval flow and outcome flow. They complement the new stamp flow, and none of them is replaced by it.
